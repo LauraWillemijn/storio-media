@@ -36,7 +36,12 @@ h1 em, h2 em { font-style: normal; color: var(--green); }
 section { padding: clamp(48px, 7vw, 88px) 0; border-top: 1.5px solid var(--line); }
 .cols { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(24px, 6vw, 80px); align-items: start; }
 .cols p + p { margin-top: 16px; }
-.list { list-style: none; margin-top: 20px; }
+.list { list-style: none; }
+.cols p + .list { margin-top: 20px; }
+.list a { text-decoration: underline; text-underline-offset: 3px; }
+.list a:hover { color: var(--green); }
+.facts { margin-top: 28px; max-width: 480px; }
+.facts li { grid-template-columns: 110px 1fr; font-size: 15.5px; padding: 10px 0; }
 .list li { padding: 13px 0; border-top: 1.5px solid var(--line); display: grid; grid-template-columns: 150px 1fr; gap: 16px; font-size: 16px; line-height: 1.5; }
 .list li:last-child { border-bottom: 1.5px solid var(--line); }
 .list b { font-weight: 700; }
@@ -187,8 +192,13 @@ footer p { max-width: 80ch; }
     <div class="wrap">
       <div>
         <h1>Van dealpost naar <em>dealvideo.</em></h1>
-        <p>Jullie vroegen of een dealpost ook een korte video kan worden, met een template voor volgende deals. Dit is onze eerste versie, gemaakt van jullie post over rehaneo en TopzorgGroep.</p>
-        <p class="small">30 seconden, 4:5 voor LinkedIn. Zet het geluid aan.</p>
+        <p>Testcase op basis van de LinkedIn-dealpost over rehaneo en TopzorgGroep.</p>
+        <ul class="list facts">
+          <li><b>Lengte</b><span>30 seconden</span></li>
+          <li><b>Formaat</b><span>4:5 (1080 × 1350), voor LinkedIn</span></li>
+          <li><b>Geluid</b><span>Muziek, geen voice-over</span></li>
+          <li><b>Bron</b><span>Tekst van de post, brand manual april 2026, brandfilm</span></li>
+        </ul>
       </div>
       <div class="player">
         <video controls playsinline preload="metadata" poster="/assets/media/akd/poster.jpg" aria-label="Dealvideo voor AKD: new deal, rehaneo en TopzorgGroep">
@@ -200,27 +210,47 @@ footer p { max-width: 80ch; }
 
   <section>
     <div class="wrap cols">
-      <h2>Wat we <em>deden.</em></h2>
-      <div>
-        <p>We zijn begonnen bij wat er al ligt: jullie brand manual, de LinkedIn-templates en de brandfilm op akd.eu. De video gebruikt alleen wat daarin staat: dark blue, dark gold, Open Sans en de dubbele punt.</p>
-        <p>De tekst van de post is het script. Elke naam, elk cijfer en het voorbehoud komen letterlijk uit jullie post. De opening en het slot met “akd : we’re on it” hebben we afgekeken van jullie eigen film.</p>
-        <p>“new : deal” blijft de hele video in beeld, zodat ook wie halverwege instapt weet waar het over gaat.</p>
-      </div>
+      <h2>Opbouw.</h2>
+      <ul class="list">
+        <li><b>0 tot 2 s</b><span>new : deal op wit. Het sectorbeeld als venster rechts van de dubbele punt.</span></li>
+        <li><b>2 tot 6 s</b><span>Onderwerp: this is AKD on : a cross-border acquisition in Dutch healthcare.</span></li>
+        <li><b>6 tot 12 s</b><span>De deal: AKD advised, met de logo's van rehaneo en TopzorgGroep.</span></li>
+        <li><b>12 tot 16 s</b><span>Cijfer: more than 170,000 patients each year.</span></li>
+        <li><b>16 tot 22 s</b><span>Team: tien disciplines, één voor één.</span></li>
+        <li><b>22 tot 26 s</b><span>new : deal groot, met sector en voorbehoud.</span></li>
+        <li><b>26 tot 30 s</b><span>Sign-off: akd : we’re on it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cols">
+      <h2>Keuzes.</h2>
+      <ul class="list">
+        <li><b>Huisstijl</b><span>Alleen wat in de brand manual staat: dark blue, dark gold, Open Sans, de dubbele punt.</span></li>
+        <li><b>Tekst</b><span>Letterlijk uit de post. Namen, cijfer en voorbehoud zijn niet aangepast.</span></li>
+        <li><b>Opening</b><span>Tekst op wit met het beeld als venster, zoals in de brandfilm.</span></li>
+        <li><b>Heading</b><span>new : deal blijft de hele video in de witte balk staan.</span></li>
+        <li><b>Partijen</b><span>Met eigen logo, in de versie voor een donkere achtergrond.</span></li>
+        <li><b>Beeld</b><span>De foto uit de oorspronkelijke post, van bovenaf, langzaam inzoomend.</span></li>
+        <li><b>Slot</b><span>In twee delen. Eindigt op logo en sign-off, zoals de brandfilm.</span></li>
+        <li><b>Muziek</b><span>Strijkers met ritme, 120 bpm. Wissels op de maat, laatste noot op de sign-off.</span></li>
+      </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <h2>Zes afspraken voor <em>beweging.</em></h2>
-      <p class="lead-in">Jullie manual beschrijft hoe AKD eruitziet, maar nog niet hoe AKD beweegt. Deze zes afspraken zijn een eerste voorstel daarvoor. De voorbeelden bewegen live, volgens dezelfde regels als de video.</p>
+      <h2>Format.</h2>
+      <p class="lead-in">Zes regels voor beweging, als aanvulling op de brand manual. De voorbeelden bewegen live.</p>
       <div class="rules">
         <article class="rule">
           <div class="akd akd-pulse" data-demo>
             <div class="strip"><span><b>new</b><span class="c tick"><i></i><i></i></span><em>deal</em></span><img src="/assets/media/akd/akd-logo.png" alt="akd"></div>
             <div class="center"><span><b>new</b><span class="c tick"><i></i><i></i></span><em>deal</em></span></div>
           </div>
-          <h3>De dubbele punt leeft.</h3>
-          <p>De twee blokjes pulseren na elkaar, één keer per maat. Zo blijft een stilstaande regel toch in beweging.</p>
+          <h3>De dubbele punt pulseert.</h3>
+          <p>De twee blokjes pulseren na elkaar, één keer per maat.</p>
         </article>
         <article class="rule">
           <div class="akd akd-order" data-demo id="demo-order">
@@ -231,8 +261,8 @@ footer p { max-width: 80ch; }
               <div class="pad big"><em><span class="w" style="--i:0">a </span><span class="w" style="--i:1">cross-border </span><span class="w" style="--i:2">acquisition </span><span class="w" style="--i:3">in </span><span class="w" style="--i:4">Dutch </span><span class="w" style="--i:5">healthcare</span></em></div>
             </div>
           </div>
-          <h3>Eerst wat vaststaat.</h3>
-          <p>Bold verschijnt eerst, dan de dubbele punt, dan de boodschap woord voor woord in italic. Daarna staat de regel stil.</p>
+          <h3>Vaste volgorde per regel.</h3>
+          <p>Eerst bold, dan de dubbele punt, dan de tekst erna woord voor woord in italic. Daarna staat de regel stil.</p>
         </article>
         <article class="rule">
           <div class="akd akd-planes" data-demo>
@@ -243,7 +273,7 @@ footer p { max-width: 80ch; }
             <div class="plane white"><span class="say">akd<span class="c"><i></i><i></i></span>we’re on it</span></div>
           </div>
           <h3>Vlakken groeien en krimpen.</h3>
-          <p>De vlakverdeling uit jullie LinkedIn-templates blijft. Een scènewissel is een vlak dat meer of minder ruimte neemt.</p>
+          <p>De vlakverdeling van de LinkedIn-templates blijft. Een scènewissel is een vlak dat meer of minder ruimte neemt.</p>
         </article>
         <article class="rule">
           <div class="akd akd-deal" data-demo>
@@ -259,7 +289,7 @@ footer p { max-width: 80ch; }
             <img class="logo lb" src="/assets/media/akd/topzorggroep.png" alt="TopzorgGroep" loading="lazy">
             <em class="land b">the Netherlands</em>
           </div>
-          <h3>De deal reist.</h3>
+          <h3>Twee partijen, één lijn.</h3>
           <p>Elke partij krijgt een blokje van de dubbele punt en het eigen logo. Een lichtje loopt van cliënt naar wederpartij.</p>
         </article>
         <article class="rule">
@@ -273,15 +303,15 @@ footer p { max-width: 80ch; }
             <span class="claim"><b>high-quality care</b><span class="c"><i></i><i></i></span><em>close to home</em></span>
           </div>
           <h3>Eén cijfer telt op.</h3>
-          <p>Elke dealvideo krijgt één getal. Het vlak in dark gold komt alleen hier voor.</p>
+          <p>Eén getal per video. Het vlak in dark gold komt alleen hier voor.</p>
         </article>
         <article class="rule">
           <div class="akd akd-end" data-demo>
             <img class="logo" src="/assets/media/akd/akd-logo.png" alt="akd">
             <span class="sign"><span class="c"><i></i><i></i></span><span class="t">we’re on it</span></span>
           </div>
-          <h3>Het slot is van AKD.</h3>
-          <p>Het logo stapt opzij en “akd : we’re on it” schrijft zich erachter, op de laatste noot van de muziek.</p>
+          <h3>Logo en sign-off als slot.</h3>
+          <p>Het logo stapt opzij, “akd : we’re on it” schrijft zich erachter. Op de laatste noot van de muziek.</p>
         </article>
       </div>
     </div>
@@ -289,9 +319,9 @@ footer p { max-width: 80ch; }
 
   <section>
     <div class="wrap cols">
-      <h2>Per deal <em>invullen.</em></h2>
+      <h2>Template.</h2>
       <div>
-        <p>De video is gebouwd als template. De opmaak, de beweging en de muziek blijven gelijk. Voor een volgende deal wisselt alleen dit:</p>
+        <p>Opmaak, beweging en muziek liggen vast. Per deal wisselt:</p>
         <ul class="list">
           <li><b>Onderwerp</b><span>De eerste regel van de post.</span></li>
           <li><b>Partijen</b><span>Cliënt en wederpartij, met logo en land.</span></li>
@@ -304,22 +334,20 @@ footer p { max-width: 80ch; }
     </div>
   </section>
 
-  <section class="end">
-    <div class="wrap">
-      <h2>Benieuwd wat jullie <em>ervan vinden.</em></h2>
-      <p>Dit is een testcase, gemaakt op basis van wat openbaar is. Met jullie opmerkingen en jullie eigen beeld wordt dit beter. We horen graag wat klopt en wat anders moet.</p>
-      <div class="links">
-        <a class="btn primary" href="mailto:info@storiomedia.nl?subject=Testcase%20AKD">Mail Hielke</a>
-        <a class="btn" href="/assets/media/akd/akd-new-deal.mp4" download>Download de video</a>
-        <a class="btn" href="/assets/media/akd/akd-brand-manual-video-motion.pdf" target="_blank" rel="noopener">De afspraken als pdf</a>
-      </div>
+  <section>
+    <div class="wrap cols">
+      <h2>Bestanden.</h2>
+      <ul class="list">
+        <li><b>Video</b><span><a href="/assets/media/akd/akd-new-deal.mp4" download>akd-new-deal.mp4</a>, 4:5, 30 seconden</span></li>
+        <li><b>Format</b><span><a href="/assets/media/akd/akd-brand-manual-video-motion.pdf" target="_blank" rel="noopener">Aanvulling brand manual, video &amp; motion (pdf)</a></span></li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Deze pagina is alleen bedoeld voor AKD. Hielke Boersma, Storio Media, 06 519 690 25. Het logo en de huisstijl zijn van AKD, de logo's van rehaneo en TopzorgGroep zijn van die organisaties, de foto komt uit de oorspronkelijke dealpost.</p>
+    <p>Testcase van Storio Media voor AKD, november 2026. Het logo en de huisstijl zijn van AKD, de logo's van rehaneo en TopzorgGroep zijn van die organisaties, de foto komt uit de oorspronkelijke dealpost.</p>
   </div>
 </footer>
 
