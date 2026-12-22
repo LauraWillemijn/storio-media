@@ -29,6 +29,15 @@ section.top { border-top: 0; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
 .duo h2 { margin-top: 28px; }
 .duo p { margin-top: 12px; }
+.lead { margin-top: 14px; max-width: 64ch; }
+h2 + .lead { margin-top: 14px; }
+.cols p + p { margin-top: 16px; }
+.frames { display: grid; gap: 16px; margin-top: clamp(24px, 4vw, 40px); }
+.frames.four { grid-template-columns: repeat(4, 1fr); }
+.frames.five { grid-template-columns: repeat(5, 1fr); }
+.frames img { width: 100%; aspect-ratio: 4 / 5; display: block; border-radius: 10px; border: 1.5px solid var(--line); background: #f3f4f6; }
+.frames figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.facts { margin-top: clamp(24px, 4vw, 40px); max-width: 760px; }
 .player { border-radius: 18px; overflow: hidden; background: #181932; aspect-ratio: 4 / 5; box-shadow: 0 30px 70px -36px rgba(13, 21, 51, .5); }
 .player video { width: 100%; height: 100%; object-fit: cover; }
 .cols { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(24px, 6vw, 80px); align-items: start; }
@@ -48,7 +57,8 @@ section.top { border-top: 0; }
 #gate button[disabled] { opacity: .6; cursor: default; }
 #msg { min-height: 1.6em; font-size: 15px; color: #b3261e; }
 footer { padding: 32px 0 56px; border-top: 1.5px solid var(--line); font-size: 14px; color: var(--muted); }
-@media (max-width: 760px) { .duo, .cols { grid-template-columns: 1fr; } .list li { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 900px) { .frames.five { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .frames.four, .frames.five { grid-template-columns: repeat(2, 1fr); } .duo, .cols { grid-template-columns: 1fr; } .list li { grid-template-columns: 1fr; gap: 2px; } }
 </style>
 </head>
 <body>
@@ -65,7 +75,7 @@ footer { padding: 32px 0 56px; border-top: 1.5px solid var(--line); font-size: 1
 </main>
 <footer><div class="wrap"><p>Vertrouwelijk. Niet delen of doorsturen zonder overleg met Storio Media.</p></div></footer>
 <script>
-const SALT = "1R//0L5g9/QOsQ/DCMjLNA==", IT = 600000;
+const SALT = "VH7ufidIvMppu0xEd7Sg+Q==", IT = 600000;
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function dec(key, name) {
   const buf = new Uint8Array(await (await fetch(name, { cache: "no-store" })).arrayBuffer());
@@ -80,11 +90,7 @@ document.getElementById("f").addEventListener("submit", async e => {
     const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(SALT), iterations: IT, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
     const html = new TextDecoder().decode(await dec(key, "a.bin"));
     document.getElementById("main").innerHTML = html;
-    for (const [id, name] of [["v1", "b.bin"], ["v2", "c.bin"]]) {
-      const v = document.getElementById(id);
-      v.src = URL.createObjectURL(new Blob([await dec(key, name)], { type: "video/mp4" }));
-      v.play().catch(() => {});
-    }
+    await Promise.all([...document.querySelectorAll("img[data-src]")].map(async im => { im.src = URL.createObjectURL(new Blob([await dec(key, im.dataset.src)], { type: "image/jpeg" })); }));
     window.scrollTo(0, 0);
   } catch (err) {
     go.disabled = false; go.textContent = "Openen"; msg.textContent = "Dit wachtwoord klopt niet. Probeer het opnieuw.";
