@@ -75,7 +75,7 @@ footer { padding: 32px 0 56px; border-top: 1.5px solid var(--line); font-size: 1
 </main>
 <footer><div class="wrap"><p>Vertrouwelijk. Niet delen of doorsturen zonder overleg met Storio Media.</p></div></footer>
 <script>
-const SALT = "gXwVKrHe/ZLm1xEXHD2biQ==", IT = 600000;
+const SALT = "6tGONEWV5gtItL+ydo8qag==", IT = 600000;
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function dec(key, name) {
   const buf = new Uint8Array(await (await fetch(name, { cache: "no-store" })).arrayBuffer());
