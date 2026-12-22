@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beveiligde pagina · Storio Media</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+:root { --text: #101926; --muted: rgba(16, 25, 38, .64); --line: rgba(17, 24, 39, .1); --green: #2e9e60; --navy: #172232; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #fff; color: var(--text); font-family: "DM Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+header { padding: 28px 0 0; font-weight: 900; letter-spacing: -.02em; font-size: 19px; }
+h1 { font-weight: 900; font-size: clamp(34px, 5vw, 58px); line-height: 1.04; letter-spacing: -.03em; }
+h2 { font-weight: 900; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -.02em; }
+h1 em { font-style: normal; color: var(--green); }
+.tag { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.top { padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 72px); }
+.top p:not(.tag) { margin-top: 18px; max-width: 62ch; }
+section { padding: clamp(40px, 6vw, 80px) 0; border-top: 1.5px solid var(--line); }
+section.top { border-top: 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.duo h2 { margin-top: 28px; }
+.duo p { margin-top: 12px; }
+.player { border-radius: 18px; overflow: hidden; background: #181932; aspect-ratio: 4 / 5; box-shadow: 0 30px 70px -36px rgba(13, 21, 51, .5); }
+.player video { width: 100%; height: 100%; object-fit: cover; }
+.cols { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(24px, 6vw, 80px); align-items: start; }
+.list { list-style: none; margin-top: 20px; }
+.cols .list { margin-top: 0; }
+.list li { padding: 13px 0; border-top: 1.5px solid var(--line); display: grid; grid-template-columns: 140px 1fr; gap: 16px; font-size: 15.5px; line-height: 1.5; }
+.list li:last-child { border-bottom: 1.5px solid var(--line); }
+.list b { font-weight: 700; }
+.list span { color: var(--muted); }
+#gate { min-height: 78vh; display: grid; place-items: center; }
+#gate form { width: min(420px, 100%); }
+#gate p { margin-top: 12px; color: var(--muted); }
+#gate label { display: block; margin-top: 28px; font-size: 14px; font-weight: 600; }
+#gate input { width: 100%; margin-top: 8px; padding: 14px 16px; font: inherit; border: 1.5px solid rgba(17, 24, 39, .28); border-radius: 12px; }
+#gate button { margin-top: 14px; padding: 15px 28px; border-radius: 100px; border: 0; background: var(--navy); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+#gate button:hover { background: var(--green); }
+#gate button[disabled] { opacity: .6; cursor: default; }
+#msg { min-height: 1.6em; font-size: 15px; color: #b3261e; }
+footer { padding: 32px 0 56px; border-top: 1.5px solid var(--line); font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { .duo, .cols { grid-template-columns: 1fr; } .list li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">Storio Media</div></header>
+<main id="main">
+<div id="gate"><div class="wrap"><form id="f">
+<h2>Beveiligde pagina</h2>
+<p>Deze pagina is vertrouwelijk. Vul het wachtwoord in dat je van Storio Media hebt gekregen.</p>
+<label for="pw">Wachtwoord</label>
+<input id="pw" type="password" autocomplete="current-password" required autofocus>
+<button id="go" type="submit">Openen</button>
+<p id="msg" role="alert"></p>
+</form></div></div>
+</main>
+<footer><div class="wrap"><p>Vertrouwelijk. Niet delen of doorsturen zonder overleg met Storio Media.</p></div></footer>
+<script>
+const SALT = "1R//0L5g9/QOsQ/DCMjLNA==", IT = 600000;
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function dec(key, name) {
+  const buf = new Uint8Array(await (await fetch(name, { cache: "no-store" })).arrayBuffer());
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
+}
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const go = document.getElementById("go"), msg = document.getElementById("msg");
+  go.disabled = true; msg.textContent = ""; go.textContent = "Bezig met openen";
+  try {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(document.getElementById("pw").value.trim()), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(SALT), iterations: IT, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const html = new TextDecoder().decode(await dec(key, "a.bin"));
+    document.getElementById("main").innerHTML = html;
+    for (const [id, name] of [["v1", "b.bin"], ["v2", "c.bin"]]) {
+      const v = document.getElementById(id);
+      v.src = URL.createObjectURL(new Blob([await dec(key, name)], { type: "video/mp4" }));
+      v.play().catch(() => {});
+    }
+    window.scrollTo(0, 0);
+  } catch (err) {
+    go.disabled = false; go.textContent = "Openen"; msg.textContent = "Dit wachtwoord klopt niet. Probeer het opnieuw.";
+  }
+});
+</script>
+</body>
+</html>
